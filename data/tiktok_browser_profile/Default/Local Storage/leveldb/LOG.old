@@ -1,0 +1,8 @@
+2026/12/09-04:58:24.775 888 Reusing MANIFEST D:\LOTRINH_JD\KOLCRAW_TEST_TIKTOK\data\tiktok_browser_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/09-04:58:24.777 888 Recovering log #117
+2026/12/09-04:58:24.777 888 Level-0 table #121: started
+2026/12/09-04:58:24.782 888 Level-0 table #121: 57146 bytes OK
+2026/12/09-04:58:24.782 888 Recovering log #121
+2026/12/09-04:58:24.785 888 Reusing old log D:\LOTRINH_JD\KOLCRAW_TEST_TIKTOK\data\tiktok_browser_profile\Default\Local Storage\leveldb/000121.log 
+2026/12/09-04:58:24.786 888 Delete type=0 #117
+2026/12/09-04:58:24.786 888 Delete type=2 #122

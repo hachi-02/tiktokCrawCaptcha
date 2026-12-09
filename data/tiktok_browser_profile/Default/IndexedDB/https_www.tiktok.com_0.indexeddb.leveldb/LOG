@@ -1,0 +1,6 @@
+2026/12/09-05:00:58.131 5fe0 Reusing MANIFEST D:\LOTRINH_JD\KOLCRAW_TEST_TIKTOK\data\tiktok_browser_profile\Default\IndexedDB\https_www.tiktok.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/12/09-05:00:58.131 5fe0 Recovering log #23
+2026/12/09-05:00:58.188 5fe0 Reusing old log D:\LOTRINH_JD\KOLCRAW_TEST_TIKTOK\data\tiktok_browser_profile\Default\IndexedDB\https_www.tiktok.com_0.indexeddb.leveldb/000023.log 
+2026/12/09-05:01:02.321 27c4 Level-0 table #29: started
+2026/12/09-05:01:02.335 27c4 Level-0 table #29: 965681 bytes OK
+2026/12/09-05:01:02.338 27c4 Delete type=0 #23

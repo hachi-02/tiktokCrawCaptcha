@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070709" />
+  <title>FoodKOL Radar — Quản Lý &amp; Thẩm Định KOL Ăn Uống TikTok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=dark3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation & 08:00 Watchlist Sidebar -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">FK</div>
+        <div>
+          <h1 class="brand-title">FoodKOL Radar</h1>
+          <p class="brand-sub">TikTok F&amp;B Intelligence</p>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <span class="sidebar-label">Không gian làm việc</span>
+        <nav class="sidebar-nav" role="tablist" aria-label="Khu vực làm việc">
+          <button id="tabBtnManage" type="button" role="tab" aria-selected="true" class="tab-btn nav-item is-active" data-tab="manage">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Quản lý &amp; Xếp hạng KOL</span>
+          </button>
+          <button id="tabBtnReport" type="button" role="tab" aria-selected="false" class="tab-btn nav-item" data-tab="report">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m7 14 4-4 4 3 5-6"></path>
+            </svg>
+            <span>Báo cáo 08:00 &amp; Gmail</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-group sidebar-section">
+        <span class="sidebar-label">Hệ thống</span>
+        <div class="sidebar-nav">
+          <button id="btnErrorsBell" type="button" class="nav-item nav-utility" aria-label="Thông báo lỗi hệ thống">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Thông báo lỗi</span>
+            <span id="errorBadge" class="badge-count hidden">0</span>
+          </button>
+
+          <button id="btnOpenSettings" type="button" class="nav-item nav-utility">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Cài đặt Gmail &amp; 08:00</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer: Auto-Crawl 08:00 & Watchlist Dock -->
+      <section class="sidebar-schedule-card" aria-label="Theo dõi hằng ngày & Báo cáo">
+        <div class="schedule-card-head">
+          <div>
+            <h2>Watchlist 08:00</h2>
+            <p class="muted">Auto-Crawl &amp; Gmail</p>
+          </div>
+          <label class="switch" title="Bật/tắt Auto-Crawl 08:00 sáng">
+            <input id="toggleAuto8am" type="checkbox" aria-label="Bật tự động crawl 8 giờ sáng" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="schedule-meta-list">
+          <div class="schedule-meta-row">
+            <span class="meta-label">Lịch tự động</span>
+            <strong id="metaAutoStatus">Tắt (08:00 giờ VN)</strong>
+          </div>
+          <div class="schedule-meta-row">
+            <span class="meta-label">Đang theo dõi</span>
+            <strong id="metaTrackedCount">0 kênh</strong>
+          </div>
+          <div class="schedule-meta-row">
+            <span class="meta-label">Email nhận</span>
+            <strong id="metaRecipientEmail" class="truncate">Chưa cấu hình</strong>
+          </div>
+        </div>
+
+        <div class="schedule-card-actions">
+          <label for="dailyModeSelect" class="sr-only">Nguồn kiểm tra báo cáo</label>
+          <select id="dailyModeSelect" class="full-width">
+            <option value="demo">Nguồn: Demo Thực tế</option>
+            <option value="tiktok">Nguồn: TikTok Thật</option>
+          </select>
+          <button id="btnRunDailyNow" type="button" class="btn btn-success full-width">
+            Quét Watchlist &amp; Gửi Báo cáo
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="workspace-head">
+            <h2 class="workspace-title">Trung tâm Phân tích &amp; Xếp hạng KOL Ăn uống</h2>
+            <p class="workspace-sub">Thẩm định 5 trụ cột, lọc bình luận thật &amp; đối chiếu tăng trưởng mỗi sáng 08:00</p>
+          </div>
+
+          <div class="topbar-actions">
+            <div id="jobPill" class="job-pill is-idle" role="status" aria-live="polite">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="jobPillText">Hệ thống sẵn sàng</span>
+            </div>
+            <button id="btnTikTokLogin" type="button" class="btn btn-outline">Đăng nhập TikTok</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Conflict / Error Alert Banner -->
+        <div id="globalAlert" class="alert-banner hidden" role="alert">
+          <div class="alert-content">
+            <strong id="globalAlertTitle">Cảnh báo hệ thống</strong>
+            <p id="globalAlertBody"></p>
+          </div>
+          <button id="btnDismissAlert" type="button" class="btn btn-ghost btn-sm" aria-label="Đóng thông báo">Đóng</button>
+        </div>
+
+        <!-- Live Job Progress Bar -->
+        <section id="progressCard" class="panel progress-card hidden" aria-live="polite">
+          <div class="progress-head">
+            <strong id="progressMessage">Đang xử lý...</strong>
+            <span id="progressCounter" class="mono">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <!-- Executive KPI Strip -->
+        <section class="kpi-grid" aria-label="Chỉ số tổng quan">
+          <article class="kpi-card">
+            <span class="kpi-label">Tổng KOL Ăn uống</span>
+            <strong id="kpiTotalKols" class="kpi-value">0</strong>
+            <div id="kpiTierPills" class="tier-mini-row"></div>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Đang theo dõi (Watchlist)</span>
+            <strong id="kpiTracked" class="kpi-value">0</strong>
+            <span class="kpi-sub">Được kiểm tra mỗi 08:00 sáng</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Biến động Follower mới nhất</span>
+            <strong id="kpiDeltaFollowers" class="kpi-value">0</strong>
+            <span id="kpiReportDateSub" class="kpi-sub">Chưa có báo cáo</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Video đăng ngày hôm qua</span>
+            <strong id="kpiYesterdayVideos" class="kpi-value">0</strong>
+            <span id="kpiYesterdayViews" class="kpi-sub">0 lượt xem</span>
+          </article>
+        </section>
+
+        <!-- Compact Horizontal Crawl Command Bar -->
+        <section class="panel command-bar" aria-label="Săn KOL mới theo khu vực">
+          <div class="command-bar-head">
+            <div>
+              <h2>Săn KOL Mới Theo Khu Vực</h2>
+              <p class="muted">Tự động bỏ qua KOL đã có trong kho — chạy lặp lại nhiều lần tùy ý</p>
+            </div>
+          </div>
+          <form id="discoverForm" class="discover-form">
+            <div class="field">
+              <label for="discoverRegion">Khu vực</label>
+              <select id="discoverRegion" name="region"></select>
+            </div>
+            <div class="field field-sm">
+              <label for="discoverCount">Số KOL mới</label>
+              <input id="discoverCount" name="target_new" type="number" min="1" max="100" value="5" required />
+            </div>
+            <div class="field field-sm">
+              <label for="discoverMinFollowers">Follower tối thiểu</label>
+              <input id="discoverMinFollowers" name="min_followers" type="number" min="0" step="1000" value="10000" required />
+            </div>
+            <div class="field">
+              <label for="discoverMode">Nguồn Crawl</label>
+              <select id="discoverMode" name="mode">
+                <option value="demo">Demo Thực tế (Test nhanh)</option>
+                <option value="tiktok">TikTok Thật (Playwright API ẩn)</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button id="btnStartDiscover" type="submit" class="btn btn-primary">Crawl KOL Mới</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 1: KOL MANAGEMENT -->
+        <section id="tabManage" class="panel tab-panel" role="tabpanel" aria-labelledby="tabBtnManage">
+          <div class="toolbar">
+            <div class="tier-filter-group" role="group" aria-label="Lọc theo xếp hạng">
+              <button type="button" class="pill-btn is-active" data-tier="all">Tất cả</button>
+              <button type="button" class="pill-btn" data-tier="S">Hạng S</button>
+              <button type="button" class="pill-btn" data-tier="A">Hạng A</button>
+              <button type="button" class="pill-btn" data-tier="B">Hạng B</button>
+              <button type="button" class="pill-btn" data-tier="C">Hạng C</button>
+            </div>
+
+            <div class="filter-inputs">
+              <select id="filterRegion" aria-label="Lọc theo khu vực">
+                <option value="all">Tất cả khu vực</option>
+              </select>
+              <select id="filterFollowerTier" aria-label="Lọc theo cấp Follower">
+                <option value="all">Mọi cấp Follower</option>
+                <option value=">200k">&gt; 200k (Macro)</option>
+                <option value="50k-200k">50k – 200k (Mid)</option>
+                <option value="10k-50k">10k – 50k (Micro)</option>
+              </select>
+              <input id="filterSearch" type="search" placeholder="Tìm @username, tên, món..." aria-label="Tìm kiếm KOL" />
+              <label class="checkbox-inline">
+                <input id="filterTrackedOnly" type="checkbox" />
+                <span>Chỉ hiện đang theo dõi</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="batch-bar">
+            <div class="batch-left">
+              <span id="selectedCountLabel" class="muted">Đã chọn 0 KOL</span>
+              <button id="btnBatchRefresh" type="button" class="btn btn-outline btn-sm" disabled>
+                Crawl cập nhật các KOL đã chọn
+              </button>
+              <button id="btnBatchTrackOn" type="button" class="btn btn-outline btn-sm" disabled>
+                Bật theo dõi 8h
+              </button>
+              <button id="btnBatchTrackOff" type="button" class="btn btn-outline btn-sm" disabled>
+                Tắt theo dõi
+              </button>
+            </div>
+            <span id="kolListCount" class="muted">0 kết quả</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-check"><input id="selectAllKols" type="checkbox" aria-label="Chọn tất cả KOL" /></th>
+                  <th>Xếp hạng</th>
+                  <th>KOL &amp; Khu vực</th>
+                  <th class="num">Follower / Tim</th>
+                  <th class="num">Tần suất &amp; ER</th>
+                  <th>Độ Tin Tưởng (Bình luận)</th>
+                  <th class="center">Theo dõi 8h</th>
+                  <th class="right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="kolTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 2: DAILY REPORT & GMAIL -->
+        <section id="tabReport" class="panel tab-panel hidden" role="tabpanel" aria-labelledby="tabBtnReport">
+          <div class="toolbar">
+            <div class="report-controls">
+              <div class="field field-inline">
+                <label for="reportDateSelect">Ngày báo cáo</label>
+                <select id="reportDateSelect"></select>
+              </div>
+              <div class="field field-inline">
+                <label for="reportRegionSelect">Khu vực</label>
+                <select id="reportRegionSelect">
+                  <option value="all">Tất cả khu vực</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="report-actions">
+              <span id="emailStatusBadge" class="status-tag">Chưa kiểm tra</span>
+              <button id="btnPreviewEmail" type="button" class="btn btn-outline">Xem trước Email</button>
+              <button id="btnSendReportEmail" type="button" class="btn btn-primary">Gửi Báo cáo qua Gmail Ngay</button>
+            </div>
+          </div>
+
+          <div id="reportSummaryStrip" class="report-summary-strip"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>KOL &amp; Khu vực</th>
+                  <th class="num">Follower Hiện tại</th>
+                  <th class="num">Tăng / Giảm FL</th>
+                  <th>Video Đăng Hôm qua</th>
+                  <th class="num">Engagement &amp; Biến động</th>
+                  <th class="center">Tin tưởng</th>
+                  <th>Mức độ Tăng trưởng</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- KOL DETAIL MODAL -->
+  <dialog id="kolDetailModal" class="modal modal-lg">
+    <div class="modal-header">
+      <div>
+        <h3 id="detailTitle">Hồ sơ KOL</h3>
+        <p id="detailSub" class="muted"></p>
+      </div>
+      <div class="modal-head-actions">
+        <button id="btnRefreshSingleModal" type="button" class="btn btn-primary btn-sm">Crawl cập nhật lại KOL này</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="kolDetailModal" aria-label="Đóng">Đóng</button>
+      </div>
+    </div>
+    <div id="detailBody" class="modal-body"></div>
+  </dialog>
+
+  <!-- SETTINGS MODAL -->
+  <dialog id="settingsModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>Cài đặt Auto-Crawl 08:00 Sáng &amp; Gmail SMTP</h3>
+        <p class="muted">Cấu hình lịch chạy tự động và tài khoản Gmail gửi báo cáo hằng ngày</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="settingsModal">Đóng</button>
+    </div>
+    <form id="settingsForm" class="modal-body settings-form">
+      <div class="settings-section">
+        <h4>Lịch Auto-Crawl hằng ngày</h4>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="setAutoEnabled">Trạng thái Auto-Crawl</label>
+            <select id="setAutoEnabled" name="auto_crawl_enabled">
+              <option value="true">Bật tự động chạy mỗi ngày</option>
+              <option value="false">Tắt (chỉ chạy thủ công)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setAutoTime">Giờ chạy (Giờ Việt Nam)</label>
+            <input id="setAutoTime" name="auto_crawl_time" type="time" value="08:00" required />
+          </div>
+          <div class="field">
+            <label for="setAutoMode">Nguồn Crawl tự động</label>
+            <select id="setAutoMode" name="auto_crawl_mode">
+              <option value="demo">Demo Thực tế</option>
+              <option value="tiktok">TikTok Thật (Playwright)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setMinFollowers">Ngưỡng Follower tối thiểu</label>
+            <input id="setMinFollowers" name="min_followers" type="number" min="0" step="1000" value="10000" />
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h4>Cấu hình gửi báo cáo qua Gmail SMTP</h4>
+        <p class="help-text">
+          Khuyến nghị dùng <strong>App Password (16 ký tự)</strong> trong mục Bảo mật tài khoản Google (Xác minh 2 bước &rarr; Mật khẩu ứng dụng).
+        </p>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="setSmtpHost">SMTP Host</label>
+            <input id="setSmtpHost" name="smtp_host" type="text" value="smtp.gmail.com" />
+          </div>
+          <div class="field">
+            <label for="setSmtpPort">SMTP Port (TLS)</label>
+            <input id="setSmtpPort" name="smtp_port" type="number" value="587" />
+          </div>
+          <div class="field">
+            <label for="setSenderEmail">Gmail gửi báo cáo</label>
+            <input id="setSenderEmail" name="smtp_sender_email" type="email" placeholder="bot-baocao@gmail.com" />
+          </div>
+          <div class="field">
+            <label for="setAppPassword">App Password Gmail</label>
+            <input id="setAppPassword" name="smtp_app_password" type="password" placeholder="Nhập 16 ký tự App Password" autocomplete="new-password" />
+          </div>
+          <div class="field field-full">
+            <label for="setRecipientEmail">Email người nhận báo cáo</label>
+            <input id="setRecipientEmail" name="report_recipient_email" type="email" placeholder="sep@company.com" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="settingsModal">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ERROR NOTIFICATIONS MODAL -->
+  <dialog id="errorsModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>Trung tâm Cảnh báo Lỗi (Sau 3 lần Retry)</h3>
+        <p class="muted">Lưu lại đầy đủ nguyên nhân lỗi của tác vụ thủ công và Auto-Crawl 08:00 sáng</p>
+      </div>
+      <div class="modal-head-actions">
+        <button id="btnMarkAllErrorsRead" type="button" class="btn btn-outline btn-sm">Đánh dấu đã đọc hết</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="errorsModal">Đóng</button>
+      </div>
+    </div>
+    <div id="errorsBody" class="modal-body"></div>
+  </dialog>
+
+  <!-- EMAIL PREVIEW MODAL -->
+  <dialog id="emailPreviewModal" class="modal modal-lg">
+    <div class="modal-header">
+      <div>
+        <h3 id="emailPreviewSubject">Xem trước nội dung Email Báo cáo</h3>
+        <p class="muted">Đúng định dạng HTML được gửi tới Gmail của sếp</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal="emailPreviewModal">Đóng</button>
+    </div>
+    <div class="modal-body email-preview-wrap">
+      <iframe id="emailPreviewFrame" title="Xem trước Email báo cáo" sandbox=""></iframe>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
